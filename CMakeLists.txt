@@ -12,7 +12,6 @@ file(GLOB SOURCES
         src/*.cpp
 )
 
-# Find packages
 find_package(OpenCL REQUIRED)
 find_package(PNG REQUIRED)
 
@@ -20,10 +19,10 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCL_INCLUDE_DIRS}
         PRIVATE ${PNG_INCLUDE_DIRS})
-# Link Libraries
+
 target_link_libraries(${PROJECT_NAME} PRIVATE ${OpenCL_LIBRARIES}
         PRIVATE ${PNG_LIBRARIES})
-#target_link_libraries(${PROJECT_NAME} PRIVATE OpenCL::OpenCL PNG::PNG)
+
 
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
